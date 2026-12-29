@@ -5,13 +5,6 @@ import json
 from rag import search
 
 
-def get_curr_time():
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-
-def get_curr_city():
-    return "delhi"
-
 
 def get_city_weather(city):
     url = f"https://wttr.in/{city}?format=3"
@@ -52,33 +45,6 @@ def search_knowledge_base(query):
 
 TOOLS = [
     {
-        "type" : "function",
-        #always function
-        "function" : {
-            "name" : "get_curr_time",
-            "description" : "Get the current date and time" ,
-            "parameters" : {
-                "type": "object",
-                "properties": {},
-                "required": []
-            } 
-        }
-    }
-    ,
-    {
-        "type" : "function",
-        #always function
-        "function" : {
-            "name" : "get_curr_city",
-            "description" : "Return the current city of user  , user city  " ,
-            "parameters" : {
-                "type": "object",
-                "properties": {},
-                "required": []
-            } 
-        }
-    },
-    {
             "type" : "function",
             #always function
             "function" : {
@@ -116,8 +82,6 @@ TOOLS = [
 ]
 
 FUNCTION_NAME_TO_FUNCTION = {
-    "get_curr_time"  : get_curr_time,
-    "get_curr_city"  : get_curr_city,
     "get_city_weather"  : get_city_weather,
     "search_knowledge_base" : search_knowledge_base,
 }
